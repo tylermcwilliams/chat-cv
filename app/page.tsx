@@ -18,23 +18,45 @@ export default function Home() {
     scrollToBottom();
   }, [messages]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isTyping) return;
 
+    const userMessage = input;
+    
     // Add user message
-    setMessages(prev => [...prev, { role: 'user', content: input }]);
+    setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
     setInput('');
     setIsTyping(true);
 
-    // Mock bot response after a delay
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: userMessage }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setMessages(prev => [...prev, { 
+          role: 'bot', 
+          content: data.message 
+        }]);
+      } else {
+        setMessages(prev => [...prev, { 
+          role: 'bot', 
+          content: 'Sorry, something went wrong. Please try again.' 
+        }]);
+      }
+    } catch (error) {
       setMessages(prev => [...prev, { 
         role: 'bot', 
-        content: "I can share details about various web applications, tools, and other development work. What would you like to know more about?" 
+        content: 'Connection error. Please check your internet and try again.' 
       }]);
+    } finally {
       setIsTyping(false);
-    }, 1000);
+    }
   };
 
   return (
