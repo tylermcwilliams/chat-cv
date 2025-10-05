@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import Groq from 'groq-sdk';
+
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY,
+});
 
 const messageSchema = z.object({
   message: z.string()
@@ -23,12 +28,29 @@ export async function POST(req: NextRequest) {
 
     const { message } = validation.data;
 
-    const botResponse = "This is a test response from the API endpoint!";
+    const completion = await groq.chat.completions.create({
+      messages: [
+        {
+          role: 'system',
+          content: 'You are a helpful AI assistant representing a developer\'s portfolio. Be concise and friendly.'
+        },
+        {
+          role: 'user',
+          content: message
+        }
+      ],
+      model: 'llama-3.3-70b-versatile',
+      temperature: 0.7,
+      max_tokens: 500,
+    });
+
+    const botResponse = completion.choices[0]?.message?.content || "Sorry, I couldn't generate a response.";
 
     return NextResponse.json({ 
       message: botResponse 
     });
   } catch (error) {
+    console.error('API Error:', error);
     return NextResponse.json(
       { error: 'Something went wrong' },
       { status: 500 }
