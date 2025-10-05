@@ -7,6 +7,7 @@ export default function Home() {
     { role: 'bot', content: "Hey! I'm Tyler's AI assistant. Ask me anything about projects, skills, or experience." },
   ]);
   const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -19,11 +20,12 @@ export default function Home() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || isTyping) return;
 
     // Add user message
     setMessages(prev => [...prev, { role: 'user', content: input }]);
     setInput('');
+    setIsTyping(true);
 
     // Mock bot response after a delay
     setTimeout(() => {
@@ -31,6 +33,7 @@ export default function Home() {
         role: 'bot', 
         content: "I can share details about various web applications, tools, and other development work. What would you like to know more about?" 
       }]);
+      setIsTyping(false);
     }, 1000);
   };
 
@@ -59,6 +62,17 @@ export default function Home() {
             </div>
           </div>
         ))}
+        {isTyping && (
+          <div className="flex justify-start">
+            <div className="bg-[var(--bot-bubble)] px-4 py-3 rounded-lg">
+              <div className="flex gap-1">
+                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+              </div>
+            </div>
+          </div>
+        )}
         <div ref={messagesEndRef} />
       </div>
 
@@ -68,12 +82,14 @@ export default function Home() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          disabled={isTyping}
           placeholder="Type a message..."
-          className="flex-1 px-4 py-2 text-[15px] bg-transparent border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none focus:border-[var(--accent)]"
+          className="flex-1 px-4 py-2 text-[15px] bg-transparent border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none focus:border-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed"
         />
         <button 
           type="submit"
-          className="px-4 py-2 text-[15px] font-medium text-[var(--accent)] hover:opacity-70 transition-opacity"
+          disabled={isTyping}
+          className="px-4 py-2 text-[15px] font-medium text-[var(--accent)] hover:opacity-70 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
         >
           →
         </button>
