@@ -1,9 +1,38 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+
 export default function Home() {
-  const messages = [
+  const [messages, setMessages] = useState([
     { role: 'bot', content: "Hey! I'm Tyler's AI assistant. Ask me anything about projects, skills, or experience." },
-    { role: 'user', content: "Tell me about some projects" },
-    { role: 'bot', content: "I can share details about various web applications, tools, and other development work. What would you like to know more about?" },
-  ];
+  ]);
+  const [input, setInput] = useState('');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+
+    // Add user message
+    setMessages(prev => [...prev, { role: 'user', content: input }]);
+    setInput('');
+
+    // Mock bot response after a delay
+    setTimeout(() => {
+      setMessages(prev => [...prev, { 
+        role: 'bot', 
+        content: "I can share details about various web applications, tools, and other development work. What would you like to know more about?" 
+      }]);
+    }, 1000);
+  };
 
   return (
     <div className="flex flex-col h-screen max-w-[600px] mx-auto px-6 sm:px-12">
@@ -30,19 +59,25 @@ export default function Home() {
             </div>
           </div>
         ))}
+        <div ref={messagesEndRef} />
       </div>
 
       {/* Input Area */}
-      <div className="h-16 flex items-center gap-2 border-t border-gray-200 dark:border-gray-800">
+      <form onSubmit={handleSubmit} className="h-16 flex items-center gap-2 border-t border-gray-200 dark:border-gray-800">
         <input
           type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
           placeholder="Type a message..."
           className="flex-1 px-4 py-2 text-[15px] bg-transparent border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none focus:border-[var(--accent)]"
         />
-        <button className="px-4 py-2 text-[15px] font-medium text-[var(--accent)] hover:opacity-70 transition-opacity">
+        <button 
+          type="submit"
+          className="px-4 py-2 text-[15px] font-medium text-[var(--accent)] hover:opacity-70 transition-opacity"
+        >
           →
         </button>
-      </div>
+      </form>
     </div>
   );
 }
