@@ -2,12 +2,16 @@
 
 import { useState, useEffect, useRef } from 'react';
 
+interface Message {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+}
+
 export default function Home() {
-  const [messages, setMessages] = useState([
-    { role: 'bot', content: "Hey! I'm Tyler's AI assistant. Ask me anything about projects, skills, or experience." },
-  ]);
-  const [input, setInput] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState<string>('');
+  const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -18,44 +22,70 @@ export default function Home() {
     scrollToBottom();
   }, [messages]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!input.trim() || isTyping) return;
+    if (!input.trim() || isLoading) return;
 
-    const userMessage = input;
-    
-    // Add user message
-    setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      role: 'user',
+      content: input.trim(),
+    };
+
+    setMessages(prev => [...prev, userMessage]);
     setInput('');
-    setIsTyping(true);
+    setIsLoading(true);
+
+    const assistantMessageId = (Date.now() + 1).toString();
+    let assistantContent = '';
 
     try {
+      const apiMessages = [...messages, userMessage].map(msg => ({
+        role: msg.role,
+        parts: [{ type: 'text', text: msg.content }]
+      }));
+
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMessage }),
+        body: JSON.stringify({ messages: apiMessages }),
       });
 
-      const data = await response.json();
+      if (!response.ok || !response.body) {
+        throw new Error('Failed to get response');
+      }
 
-      if (response.ok) {
-        setMessages(prev => [...prev, { 
-          role: 'bot', 
-          content: data.message 
-        }]);
-      } else {
-        setMessages(prev => [...prev, { 
-          role: 'bot', 
-          content: 'Sorry, something went wrong. Please try again.' 
-        }]);
+      setMessages(prev => [...prev, {
+        id: assistantMessageId,
+        role: 'assistant',
+        content: '',
+      }]);
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        assistantContent += chunk;
+
+        setMessages(prev => prev.map(msg =>
+          msg.id === assistantMessageId
+            ? { ...msg, content: assistantContent }
+            : msg
+        ));
       }
     } catch (error) {
-      setMessages(prev => [...prev, { 
-        role: 'bot', 
-        content: 'Connection error. Please check your internet and try again.' 
+      console.error('Error:', error);
+      setMessages(prev => [...prev, {
+        id: assistantMessageId,
+        role: 'assistant',
+        content: 'Connection error. Please check your internet and try again.',
       }]);
     } finally {
-      setIsTyping(false);
+      setIsLoading(false);
     }
   };
 
@@ -68,9 +98,18 @@ export default function Home() {
 
       {/* Messages Area */}
       <div className="flex-1 overflow-y-auto py-6 space-y-3">
-        {messages.map((msg, idx) => (
+        {/* Initial greeting */}
+        {messages.length === 0 && (
+          <div className="flex justify-start">
+            <div className="py-2 text-[15px]">
+              Hey! I&apos;m Tyler&apos;s AI assistant. Ask me anything about projects, skills, or experience.
+            </div>
+          </div>
+        )}
+        
+        {messages.map((msg) => (
           <div
-            key={idx}
+            key={msg.id}
             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
@@ -84,7 +123,7 @@ export default function Home() {
             </div>
           </div>
         ))}
-        {isTyping && (
+        {isLoading && (
           <div className="flex justify-start">
             <div className="bg-[var(--bot-bubble)] px-4 py-3 rounded-lg">
               <div className="flex gap-1">
@@ -104,13 +143,13 @@ export default function Home() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          disabled={isTyping}
+          disabled={isLoading}
           placeholder="Type a message..."
           className="flex-1 px-4 py-2 text-[15px] bg-transparent border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none focus:border-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed"
         />
         <button 
           type="submit"
-          disabled={isTyping}
+          disabled={isLoading || !input.trim()}
           className="px-4 py-2 text-[15px] font-medium text-[var(--accent)] hover:opacity-70 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
         >
           →
