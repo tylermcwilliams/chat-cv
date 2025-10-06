@@ -1,13 +1,54 @@
 import { streamText } from 'ai';
 import { createGroq } from '@ai-sdk/groq';
 import { buildSystemPrompt } from '@/lib/promptBuilder';
+import { checkRateLimit, RATE_LIMIT_MAX_REQUESTS } from '@/lib/rateLimiter';
 
 const groq = createGroq({
   apiKey: process.env.GROQ_API_KEY,
 });
 
+function getClientIp(req: Request): string {
+  const forwarded = req.headers.get('x-forwarded-for');
+  const realIp = req.headers.get('x-real-ip');
+  
+  if (forwarded) {
+    return forwarded.split(',')[0].trim();
+  }
+  
+  if (realIp) {
+    return realIp;
+  }
+  
+  return 'unknown';
+}
+
 export async function POST(req: Request) {
   try {
+    // Check rate limit
+    const ip = getClientIp(req);
+    const { allowed, remaining, resetTime } = await checkRateLimit(ip);
+
+    if (!allowed) {
+      const resetDate = new Date(resetTime);
+      const minutesUntilReset = Math.ceil((resetTime - Date.now()) / 1000 / 60);
+      
+      return new Response(
+        JSON.stringify({ 
+          error: 'Rate limit exceeded',
+          message: `Too many messages. Please try again in ${minutesUntilReset} minute${minutesUntilReset !== 1 ? 's' : ''}.`,
+          resetTime: resetDate.toISOString()
+        }),
+        { 
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': RATE_LIMIT_MAX_REQUESTS.toString(),
+            'X-RateLimit-Remaining': remaining.toString(),
+            'X-RateLimit-Reset': resetDate.toISOString(),
+          }
+        }
+      );
+    }
+
     const body = await req.json();
     const { messages } = body;
 

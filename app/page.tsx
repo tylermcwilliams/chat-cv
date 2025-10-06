@@ -51,7 +51,16 @@ export default function Home() {
         body: JSON.stringify({ messages: apiMessages }),
       });
 
-      if (!response.ok || !response.body) {
+      if (!response.ok) {
+        // Handle rate limiting
+        if (response.status === 429) {
+          const data = await response.json();
+          throw new Error(data.message || 'Too many messages. Please try again later.');
+        }
+        throw new Error('Failed to get response');
+      }
+
+      if (!response.body) {
         throw new Error('Failed to get response');
       }
 
@@ -79,10 +88,11 @@ export default function Home() {
       }
     } catch (error) {
       console.error('Error:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Something went wrong';
       setMessages(prev => [...prev, {
         id: assistantMessageId,
         role: 'assistant',
-        content: 'Connection error. Please check your internet and try again.',
+        content: errorMessage,
       }]);
     } finally {
       setIsLoading(false);

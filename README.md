@@ -50,6 +50,12 @@ Create `.env.local` with your API key from [console.groq.com](https://console.gr
 
 Push to GitHub and deploy to [Vercel](https://vercel.com). Don't forget to add `GROQ_API_KEY` in your Vercel environment variables.
 
+### 5. (Optional) Enable Rate Limiting
+
+Add `REDIS_URL` to your environment variables.
+
+Limits users to 10 messages per 5 minutes. Without it, the bot works fine but unlimited.
+
 ## Customize
 
 ### Your Resume Data
@@ -102,7 +108,8 @@ The beauty? Add any data structure you want. The LLM figures it out.
 ✅ Dark mode (auto-detects system preference)  
 ✅ Zero config for new data types  
 ✅ Type-safe TypeScript  
-✅ Lightning fast (Groq API is insanely quick)
+✅ Lightning fast (Groq API is insanely quick)  
+✅ Rate limiting (optional, protects against abuse)
 
 ## Why I Built This
 
