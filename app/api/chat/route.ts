@@ -1,5 +1,6 @@
 import { streamText } from 'ai';
 import { createGroq } from '@ai-sdk/groq';
+import { buildSystemPrompt } from '@/lib/promptBuilder';
 
 const groq = createGroq({
   apiKey: process.env.GROQ_API_KEY,
@@ -25,9 +26,11 @@ export async function POST(req: Request) {
         .join('')
     }));
 
+    const systemPrompt = buildSystemPrompt();
+
     const result = streamText({
       model: groq('llama-3.3-70b-versatile'),
-      system: 'You are a helpful AI assistant representing a developer\'s portfolio. Be concise and friendly.',
+      system: systemPrompt,
       messages: formattedMessages,
       temperature: 0.7,
     });

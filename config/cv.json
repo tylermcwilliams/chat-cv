@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Tyler Ellis McWilliams",
+    "label": "Blockchain Developer",
+    "image": "",
+    "email": "tyler.ellis.mcwilliams@gmail.com",
+    "phone": "+393463774473",
+    "url": "https://github.com/tylermcwilliams",
+    "summary": "Self-taught blockchain developer with grant-funded experience building plugins for ElizaOS framework. Specializing in Web3 integrations, TypeScript development, and AI-blockchain connectivity. Recent grant recipient from TON Foundation and Polkadot for delivering production-ready blockchain plugins. Open to remote opportunities in blockchain development and full-stack engineering.",
+    "location": {
+      "city": "Syracuse",
+      "countryCode": "IT",
+      "region": "Sicily"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "tylermcwilliams",
+        "url": "https://github.com/tylermcwilliams"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "tyler-mcwilliams-85256a117",
+        "url": "https://linkedin.com/in/tyler-mcwilliams-85256a117"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "TON Foundation",
+      "position": "Blockchain Developer (Grant-Funded)",
+      "url": "https://github.com/elizaos-plugins/plugin-ton",
+      "startDate": "2025-02-08",
+      "endDate": "2025-03-03",
+      "summary": "Co-developed TON blockchain plugin for ElizaOS multi-agent framework through open FIFO grant program.",
+      "highlights": [
+        "2nd highest contributor to the plugin with multiple feature implementations",
+        "Implemented staking and NFT marketplace interaction functionalities",
+        "Collaborated with TON ecosystem developers to deliver production-ready integration",
+        "Built modular architecture enabling AI agents to interact with TON blockchain"
+      ]
+    },
+    {
+      "name": "Polkadot / Web3 Foundation",
+      "position": "Blockchain Developer (Grant-Funded)",
+      "url": "https://github.com/Esscrypt/plugin-polkadot",
+      "startDate": "2025-05-16",
+      "endDate": "2025-07-19",
+      "summary": "Co-led Polkadot integration grant for ElizaOS framework, delivering multi-milestone project.",
+      "highlights": [
+        "Successfully delivered Milestone 1 (June 10) and Milestone 2 (July 19)",
+        "Built cross-chain functionality for Polkadot ecosystem integration",
+        "Developed plugin architecture enabling AI agents to interact with parachains",
+        "Collaborated on grant application, technical design, and implementation"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Self-Taught Developer",
+      "area": "Blockchain Development & Full-Stack Engineering",
+      "studyType": "",
+      "startDate": "2019-02-19",
+      "endDate": "",
+      "score": "",
+      "courses": []
+    },
+    {
+      "institution": "Central Texas College",
+      "area": "General Studies",
+      "studyType": "",
+      "startDate": "2018-09-01",
+      "endDate": "2020-05-01",
+      "score": "",
+      "courses": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "level": "Proficient",
+      "keywords": ["TypeScript", "JavaScript", "Solidity", "C#", "Python"]
+    },
+    {
+      "name": "Blockchain",
+      "level": "Intermediate",
+      "keywords": ["TON", "Polkadot", "Ethereum", "Web3.js", "Smart Contracts", "DeFi"]
+    },
+    {
+      "name": "Frameworks & Tools",
+      "level": "Intermediate",
+      "keywords": ["ElizaOS", "Next.js", "React", "Node.js", "Docker", "Git"]
+    },
+    {
+      "name": "AI Integration",
+      "level": "Intermediate",
+      "keywords": ["OpenAI API", "LLM Integration", "Agent Development"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI-Powered Content Generation Platform",
+      "description": "Full-stack application integrating OpenAI and YouTube APIs to automate video content creation and metadata generation",
+      "highlights": [
+        "Built responsive frontend for seamless user input and content review",
+        "Developed backend with Docker deployment handling API integrations",
+        "Implemented automated workflows for content generation and YouTube uploads",
+        "Created system allowing users to generate short-form video content from text prompts"
+      ],
+      "keywords": ["Node.js", "OpenAI API", "YouTube API", "Docker", "Full-Stack"],
+      "startDate": "2023-12-08",
+      "endDate": "2023-12-31",
+      "url": "https://github.com/tylermcwilliams/auto-content-backend",
+      "roles": ["Creator", "Developer"],
+      "type": "application"
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "fluency": "Native speaker"
+    },
+    {
+      "language": "Italian",
+      "fluency": "Fluent"
+    },
+    {
+      "language": "French",
+      "fluency": "Conversational"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Web3 & Blockchain",
+      "keywords": ["DeFi", "AI Agents", "Cross-chain Integration", "Open Source Development"]
+    }
+  ]
+}

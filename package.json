@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-chatbot",
+  "name": "chat-cv",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,6 +12,7 @@
     "@ai-sdk/react": "^2.0.60",
     "ai": "^5.0.60",
     "groq-sdk": "^0.33.0",
+    "js-yaml": "^4.1.0",
     "next": "15.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
