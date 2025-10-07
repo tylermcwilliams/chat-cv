@@ -102,8 +102,8 @@ export default function Home() {
   return (
     <div className="flex flex-col h-screen max-w-[600px] mx-auto px-6 sm:px-12">
       {/* Header */}
-      <header className="h-12 flex items-center justify-center border-b border-gray-200 dark:border-gray-800">
-        <h1 className="text-lg font-semibold">Tyler Ellis McWilliams</h1>
+      <header className="h-12 flex items-center justify-center border-b border-border">
+        <h1 className="text-lg font-semibold text-foreground">Tyler Ellis McWilliams</h1>
       </header>
 
       {/* Messages Area */}
@@ -111,7 +111,7 @@ export default function Home() {
         {/* Initial greeting */}
         {messages.length === 0 && (
           <div className="flex justify-start">
-            <div className="py-2 text-[15px]">
+            <div className="py-2 text-[15px] text-muted-foreground">
               Hey! I&apos;m Tyler&apos;s AI assistant. Ask me anything about projects, skills, or experience.
             </div>
           </div>
@@ -125,8 +125,8 @@ export default function Home() {
             <div
               className={`max-w-[80%] text-[15px] ${
                 msg.role === 'user'
-                  ? 'bg-[var(--user-bubble)] text-[var(--user-text)] px-4 py-2 rounded-lg'
-                  : 'py-2'
+                  ? 'bg-primary text-primary-foreground px-4 py-2 rounded-lg'
+                  : 'py-2 text-foreground'
               }`}
             >
               {msg.content}
@@ -135,11 +135,11 @@ export default function Home() {
         ))}
         {isLoading && (
           <div className="flex justify-start">
-            <div className="bg-[var(--bot-bubble)] px-4 py-3 rounded-lg">
+            <div className="bg-muted px-4 py-3 rounded-lg">
               <div className="flex gap-1">
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                <span className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
               </div>
             </div>
           </div>
@@ -148,19 +148,19 @@ export default function Home() {
       </div>
 
       {/* Input Area */}
-      <form onSubmit={handleSubmit} className="h-16 flex items-center gap-2 border-t border-gray-200 dark:border-gray-800">
+      <form onSubmit={handleSubmit} className="h-16 flex items-center gap-2 border-t border-border">
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={isLoading}
           placeholder="Type a message..."
-          className="flex-1 px-4 py-2 text-[15px] bg-transparent border border-gray-200 dark:border-gray-800 rounded-lg focus:outline-none focus:border-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 px-4 py-2 text-[15px] bg-transparent border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed"
         />
         <button 
           type="submit"
           disabled={isLoading || !input.trim()}
-          className="px-4 py-2 text-[15px] font-medium text-[var(--accent)] hover:opacity-70 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+          className="px-4 py-2 text-[15px] font-medium text-primary hover:opacity-70 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
         >
           →
         </button>
