@@ -25,6 +25,8 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
+  const [viewportHeight, setViewportHeight] = useState<number>(0);
+  const [viewportOffsetTop, setViewportOffsetTop] = useState<number>(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -40,6 +42,25 @@ export default function Home() {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Track visual viewport height AND offset (changes when keyboard opens/closes)
+  useEffect(() => {
+    const updateViewportHeight = () => {
+      if (window.visualViewport) {
+        setViewportHeight(window.visualViewport.height);
+        setViewportOffsetTop(window.visualViewport.offsetTop);
+      }
+    };
+    
+    updateViewportHeight();
+    window.visualViewport?.addEventListener('resize', updateViewportHeight);
+    window.visualViewport?.addEventListener('scroll', updateViewportHeight);
+    
+    return () => {
+      window.visualViewport?.removeEventListener('resize', updateViewportHeight);
+      window.visualViewport?.removeEventListener('scroll', updateViewportHeight);
+    };
+  }, []);
 
   // Focus text input on mount
   useEffect(() => {
@@ -133,7 +154,13 @@ export default function Home() {
   // Landing page (no messages yet)
   if (messages.length === 0) {
     return (
-      <div className="bg-background flex flex-col h-screen">
+      <div 
+        className="bg-background flex flex-col overflow-hidden fixed inset-x-0 overscroll-none"
+        style={{ 
+          height: viewportHeight ? `${viewportHeight}px` : '100vh',
+          top: `${viewportOffsetTop}px`
+        }}
+      >
         {/* Centered Landing Content */}
         <div className="flex-1 flex items-center justify-center px-6">
           <div className="w-full max-w-2xl space-y-8">
@@ -248,7 +275,13 @@ export default function Home() {
 
   // Active chat (has messages)
   return (
-    <div className="bg-background flex flex-col h-screen max-w-[600px] mx-auto px-6 sm:px-12">
+    <div 
+      className="bg-background flex flex-col max-w-[600px] mx-auto px-6 sm:px-12 overflow-hidden fixed inset-x-0 overscroll-none"
+      style={{ 
+        height: viewportHeight ? `${viewportHeight}px` : '100vh',
+        top: `${viewportOffsetTop}px`
+      }}
+    >
       {/* Header */}
       <header className="h-16 flex items-center justify-between border-b border-border">
         <div className="flex items-center gap-3">

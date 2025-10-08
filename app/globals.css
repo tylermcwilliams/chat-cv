@@ -119,6 +119,23 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
+  
+  html, body {
+    overflow: hidden;
+    height: 100%;
+    position: fixed;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    touch-action: pan-y;
+    overscroll-behavior: none;
+  }
+  
+  #__next {
+    height: 100%;
+    overflow: hidden;
+  }
+  
   body {
     @apply bg-background text-foreground;
   }
