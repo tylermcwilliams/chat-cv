@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import cvData from '@/config/cv.json';
-import { SiGithub, SiX } from '@icons-pack/react-simple-icons';
+import { SiGithub, SiX, SiTelegram } from '@icons-pack/react-simple-icons';
 
 interface Message {
   id: string;
@@ -30,6 +30,7 @@ export default function Home() {
   const githubUrl = cvData.basics.profiles.find(p => p.network === 'GitHub')?.url || '#';
   const linkedinUrl = cvData.basics.profiles.find(p => p.network === 'LinkedIn')?.url || '#';
   const twitterUrl = cvData.basics.profiles.find(p => p.network === 'Twitter')?.url || '#';
+  const telegramUrl = cvData.basics.profiles.find(p => p.network === 'Telegram')?.url || '#';
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -162,6 +163,17 @@ export default function Home() {
                     <SiX className="w-5 h-5" />
                   </a>
                 )}
+                {telegramUrl !== '#' && (
+                  <a
+                    href={telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    aria-label="Telegram"
+                  >
+                    <SiTelegram className="w-5 h-5" />
+                  </a>
+                )}
               </div>
             </div>
 
@@ -243,6 +255,17 @@ export default function Home() {
               aria-label="X (formerly Twitter)"
             >
               <SiX className="w-5 h-5" />
+            </a>
+          )}
+          {telegramUrl !== '#' && (
+            <a
+              href={telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Telegram"
+            >
+              <SiTelegram className="w-5 h-5" />
             </a>
           )}
         </div>

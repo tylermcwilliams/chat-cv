@@ -28,6 +28,11 @@
         "network": "Twitter",
         "username": "tmcwil0",
         "url": "https://x.com/tmcwil0"
+      },
+      {
+        "network": "Telegram",
+        "username": "tmcwil",
+        "url": "https://t.me/tmcwil"
       }
     ]
   },
