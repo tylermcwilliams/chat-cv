@@ -26,6 +26,7 @@ export default function Home() {
   const [input, setInput] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const githubUrl = cvData.basics.profiles.find(p => p.network === 'GitHub')?.url || '#';
   const linkedinUrl = cvData.basics.profiles.find(p => p.network === 'LinkedIn')?.url || '#';
@@ -39,6 +40,18 @@ export default function Home() {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Focus text input on mount
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  // Refocus to text input after bot reply
+  useEffect(() => {
+    if (!isLoading && messages.length > 0) {
+      inputRef.current?.focus();
+    }
+  }, [isLoading, messages.length]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -190,6 +203,7 @@ export default function Home() {
             {/* Centered Input */}
             <form onSubmit={handleSubmit} className="flex items-center gap-2">
               <input
+                ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -206,6 +220,26 @@ export default function Home() {
                 ↑
               </button>
             </form>
+
+            {/* Suggested Prompts */}
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                "What are his top projects?",
+                "Tell me about his skills",
+                "What's his experience?"
+              ].map((suggestion, index) => (
+                <button
+                  key={index}
+                  onClick={() => {
+                    setInput(suggestion);
+                    inputRef.current?.focus();
+                  }}
+                  className="px-3 py-2 text-sm text-center text-muted-foreground bg-muted/50 hover:bg-muted hover:text-foreground rounded-[var(--radius-lg)] transition-colors border border-transparent hover:border-input"
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -304,12 +338,14 @@ export default function Home() {
       {/* Input Area */}
       <form onSubmit={handleSubmit} className="h-16 flex items-center gap-2 border-t border-border">
         <input
+          ref={inputRef}
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={isLoading}
           placeholder="Type a message..."
           className="flex-1 px-4 py-2 text-[15px] text-foreground placeholder:text-muted-foreground bg-transparent border border-input rounded-[var(--radius-lg)] focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed"
+          autoFocus
         />
         <button 
           type="submit"
