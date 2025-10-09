@@ -36,12 +36,19 @@ export default function Home() {
   const telegramUrl = cvData.basics.profiles.find(p => p.network === 'Telegram')?.url || '#';
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   };
 
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Scroll when viewport height changes
+  useEffect(() => {
+    if (viewportHeight > 0) {
+      setTimeout(scrollToBottom, 100); // Time buffer to avoid instant scroll
+    }
+  }, [viewportHeight]);
 
   // Track visual viewport height AND offset (changes when keyboard opens/closes)
   useEffect(() => {
