@@ -12,6 +12,7 @@
     "@ai-sdk/react": "^2.0.60",
     "@icons-pack/react-simple-icons": "^13.8.0",
     "@tailwindcss/typography": "^0.5.19",
+    "@vercel/analytics": "^1.5.0",
     "ai": "^5.0.60",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
